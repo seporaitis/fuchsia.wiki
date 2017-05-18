@@ -1,10 +1,10 @@
 Operating System entry point can be found in
-`[bootloader/src/magenta.c](https://github.com/fuchsia-mirror/magenta/blob/master/bootloader/src/magenta.c)`
+[bootloader/src/magenta.c](https://github.com/fuchsia-mirror/magenta/blob/master/bootloader/src/magenta.c)
 
 The bootloader uses bootdata structures that can be found in
-`[system/public/magenta/boot/bootdata.h](https://github.com/fuchsia-mirror/magenta/blob/master/system/public/magenta/boot/bootdata.h)`.
+[system/public/magenta/boot/bootdata.h](https://github.com/fuchsia-mirror/magenta/blob/master/system/public/magenta/boot/bootdata.h).
 
-The bootloader runs on UEFI firmware as per `[bootloader/README.txt](https://github.com/fuchsia-mirror/magenta/blob/master/bootloader/README.txt)`:
+The bootloader runs on UEFI firmware as per [bootloader/README.txt](https://github.com/fuchsia-mirror/magenta/blob/master/bootloader/README.txt):
 
 > This project contains some experiments in software that runs on UEFI
 > firmware for the purpose of exploring UEFI development and bootloader
