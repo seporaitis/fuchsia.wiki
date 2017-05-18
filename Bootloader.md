@@ -1,6 +1,8 @@
 Bootloader seems to use custom UEFI implementation, or alternatively,
-not Tianocore EDK II nor GNU-EFI, as no references to them could be
-found. Also, as per [bootloader/README.txt](https://github.com/fuchsia-mirror/magenta/blob/master/bootloader/README.txt):
+not [Tianocore EDK II](http://www.tianocore.org/edk2/)
+nor [GNU-EFI](http://gnu-efi.sourceforge.net/), as no references to
+them could be found. Also, as per
+[bootloader/README.txt](https://github.com/fuchsia-mirror/magenta/blob/master/bootloader/README.txt):
 
 > This project contains some experiments in software that runs on UEFI
 > firmware for the purpose of exploring UEFI development and bootloader
