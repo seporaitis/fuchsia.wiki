@@ -38,7 +38,7 @@ In case of load from device file, it also tries to load `bootdata.bin`
 file, which contains various applications (as listed in
 `out/build-magenta/build-magenta-pc-x86-64/bootfs.manifest`). If it is
 not found - it tries `ramdisk.bin`. After that it invokes OS loader -
-`boot_kernel`, passing on pointers the kernel and bootdata/ramdisk
+`boot_kernel`, passing on pointers to the kernel and bootdata/ramdisk
 images.
 
 
