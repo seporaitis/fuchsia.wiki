@@ -55,10 +55,15 @@ It calls either `boot_magenta` or `boot_deprecated`.
 Currently, I am not able to tell big differences between the two,
 except for:
 
-- `boot_deprecated` seems to use different memory map setup routines;
-- `boot_magenta` depends on specific bootdata image format; (implying that it may depend on whether `ramdisk.bin` or `bootdata.bin` were loaded?)
+- `boot_deprecated` uses ACPI E820
+  (Ref
+  [ACPI Spec](https://github.com/seporaitis/fuchsia/blob/master/reference/acpi_spec_6_1.pdf),
+  Chapter 15.1) to get memory map.
+- `boot_magenta` depends on specific bootdata image format; (implying
+  that it may depend on whether `ramdisk.bin` or `bootdata.bin` were
+  loaded?)
 
-`boot_magenta` sounds more exciting, so will continue with that.
+`boot_magenta` uses UEFI, so continue with that.
 
 
 # `boot_magenta`
