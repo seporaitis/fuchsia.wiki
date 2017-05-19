@@ -1,21 +1,20 @@
-Bootloader seems to use custom UEFI implementation, or alternatively,
-not [Tianocore EDK II](http://www.tianocore.org/edk2/)
-nor [GNU-EFI](http://gnu-efi.sourceforge.net/), as no references to
-them could be found. Also, as per
-[bootloader/README.txt](https://github.com/fuchsia-mirror/magenta/blob/master/bootloader/README.txt):
+The UEFI Bootloader in use goes by the name
+of
+[GigaBoot20x6](https://fuchsia.googlesource.com/magenta/+/master/bootloader) ([reference](https://fuchsia.googlesource.com/magenta/+/master/docs/getting_started.md#Network-Booting)).
 
-> This project contains some experiments in software that runs on UEFI
-> firmware for the purpose of exploring UEFI development and bootloader
-> development.
->
-> Since UEFI images are in PE32+ file format, we require that our binaries be
-> position independent executables with no relocations. For the most part this
-> does not require any extra effort on x86-64, but it does mean that you cannot
-> statically initialize any variables that hold an address. (These addresses may
-> be assigned at runtime however.)
+It seems to have been a separate
+project
+[fuchsia-mirror/GigaBoot20x6](https://github.com/fuchsia-mirror/gigaboot20x6),
+but that one is not maintained (as per `README.txt`) and (my guess)
+got merged into Magenta tree under `magenta/bootloader`.
 
-Headers for Magenta UEFI implementation can be found in
+Headers for GigaBoot20x6 UEFI implementation can be found
+in
 [system/private/efi/](https://github.com/fuchsia-mirror/magenta/blob/master/system/private/efi/).
+
+**NOTE:** In the old repo there seems to have been a [Hello World](https://github.com/fuchsia-mirror/gigaboot20x6/blob/master/src/hello.c)
+GigaBoot20x6 application.
+
 
 # `efi_main`
 
@@ -35,11 +34,16 @@ If `kernel` was loaded and network interface - initialized
 a network boot, or go back to boot menu.
 
 In case of load from device file, it also tries to load `bootdata.bin`
-file, which contains various applications (as listed in
+file, which contains userspace applications (as listed in
 `out/build-magenta/build-magenta-pc-x86-64/bootfs.manifest`). If it is
 not found - it tries `ramdisk.bin`. After that it invokes OS loader -
 `boot_kernel`, passing on pointers to the kernel and bootdata/ramdisk
 images.
+
+**NOTE:**
+[Instructions](https://fuchsia.googlesource.com/magenta/+/master/docs/getting_started.md#Including-Additional-Userspace-Files) on
+how to add additional userspace files, though they are added to a
+separate image, not `bootdata.bin`.
 
 
 # `boot_kernel`
