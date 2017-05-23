@@ -7,12 +7,14 @@ project
 [fuchsia-mirror/GigaBoot20x6](https://github.com/fuchsia-mirror/gigaboot20x6),
 that later got merged into Magenta tree under `magenta/bootloader`.
 
-Headers for GigaBoot20x6 UEFI implementation can be found
+Headers for GigaBoot20x6 UEFI interfaces can be found
 in
 [system/private/efi/](https://github.com/fuchsia-mirror/magenta/blob/master/system/private/efi/).
 
-**NOTE:** In the old repo there seems to have been a [Hello World](https://github.com/fuchsia-mirror/gigaboot20x6/blob/master/src/hello.c)
-GigaBoot20x6 application.
+**NOTE:** In the old repo there seems to have been
+a
+[Hello World](https://github.com/fuchsia-mirror/gigaboot20x6/blob/master/src/hello.c) GigaBoot20x6
+application.
 
 
 # `efi_main`
@@ -67,13 +69,31 @@ except for:
   that it may depend on whether `ramdisk.bin` or `bootdata.bin` were
   loaded?)
 
-`boot_magenta` uses UEFI, so continue with that.
-
 
 # `boot_magenta`
 
 The os loader uses `bootdata` structures that can be found in
 [system/public/magenta/boot/bootdata.h](https://github.com/fuchsia-mirror/magenta/blob/master/system/public/magenta/boot/bootdata.h).
+
+There are `8` unused pages (`FRONT_PAGES` in [bootloader/src/osboot.h](https://github.com/fuchsia-mirror/magenta/blob/master/bootloader/src/osboot.h) preceding the ramdisk (`ramdisk.bin` or `bootdata.bin`), that are used to pass along to the kernel:
+
+- length of the ramdisk;
+- kernel command line;
+- ACPI root pointer;
+- EFI system table;
+- framebuffer data;
+- EFI memory map;
+- last crashlog (if possible);
+- fill-in unused data.
+
+After that, a jump to [Kernel bootloader](BOOT-Kernel), passing along abovementioned `bootdata`:
+
+``` c
+    // jump to the kernel
+    start_magenta(kernel->data_kernel.entry64, ramdisk - FRONT_BYTES);
+```
+
+**TODO:** verify where *exactly* `kernel->data_kernel.entry64` points to.
 
 
 # Further reading
