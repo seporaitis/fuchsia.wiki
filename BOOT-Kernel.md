@@ -1,14 +1,63 @@
-# Further pointers
-
 # Linker Script
 
-_TODO: Describe in more detail_
+## Load Addresses
 
 [kernel/arch/x86/64/kernel.ld](https://github.com/fuchsia-mirror/magenta/blob/master/kernel/arch/x86/64/kernel.ld)
+
+Variables for the linker script are defined in [kernel/arch/x86/rules.mk](https://github.com/fuchsia-mirror/magenta/blob/master/kernel/arch/x86/rules.mk):
+
+``` makefile
+MEMBASE ?= 0
+KERNEL_BASE ?= 0xffffffff80000000
+KERNEL_SIZE ?= 0x40000000 # 1GB
+KERNEL_LOAD_OFFSET ?= 0x00100000
+HEADER_LOAD_OFFSET ?= 0x00010000
+PHYS_HEADER_LOAD_OFFSET ?= 0
+KERNEL_ASPACE_BASE ?= 0xffffff8000000000UL # -512GB
+KERNEL_ASPACE_SIZE ?= 0x0000008000000000UL
+USER_ASPACE_BASE   ?= 0x0000000001000000UL # 16MB
+# We set the top of user address space to be (1 << 47) - 4k.  See
+# docs/magenta/sysret_problem.md for why we subtract 4k here.
+# Subtracting USER_ASPACE_BASE from that value gives the value for
+# USER_ASPACE_SIZE below.
+USER_ASPACE_SIZE   ?= 0x00007ffffefff000UL
+```
+
+Binary load address is set to `0x00010000`:
+
+``` linker-script
+    . = %MEMBASE% + %HEADER_LOAD_OFFSET%;
+```
+
+`_start` is located at `0xffffff8000100000`:
+
+``` linker-script
+    . = %KERNEL_BASE% + %KERNEL_LOAD_OFFSET%;
+    _start = .;
+```
+
+Code load address is set to `0x00100000`:
+
+``` linker-script
+    .text : AT(%MEMBASE% + %KERNEL_LOAD_OFFSET%) {
+        __code_start = .;
+        KEEP(*(.text.boot0))
+        KEEP(*(.text.boot))
+        *(.text* .sram.text)
+        *(.gnu.linkonce.t.*)
+        __code_end = .;
+    } =0x9090
+```
+
+Unused region to page boundary is filled in with `0x9090`.
+
+## Entry Point
 
 ``` linker-script
 ENTRY(_multiboot_start)
 ```
+
+Which is implemented in [kernel/arch/x86/64/start.S](https://github.com/fuchsia-mirror/magenta/blob/master/kernel/arch/x86/64/start.S).
 
 # Bootstrap
 

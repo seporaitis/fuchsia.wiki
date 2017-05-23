@@ -75,7 +75,7 @@ except for:
 The os loader uses `bootdata` structures that can be found in
 [system/public/magenta/boot/bootdata.h](https://github.com/fuchsia-mirror/magenta/blob/master/system/public/magenta/boot/bootdata.h).
 
-There are `8` unused pages (`FRONT_PAGES` in [bootloader/src/osboot.h](https://github.com/fuchsia-mirror/magenta/blob/master/bootloader/src/osboot.h) preceding the ramdisk (`ramdisk.bin` or `bootdata.bin`), that are used to pass along to the kernel:
+There are `8` unused pages (value defined as `FRONT_PAGES` in [bootloader/src/osboot.h](https://github.com/fuchsia-mirror/magenta/blob/master/bootloader/src/osboot.h) preceding the ramdisk (`ramdisk.bin` or `bootdata.bin`), that are used to pass along to the kernel (using `add_bootdata` routine):
 
 - length of the ramdisk;
 - kernel command line;
@@ -86,7 +86,7 @@ There are `8` unused pages (`FRONT_PAGES` in [bootloader/src/osboot.h](https://g
 - last crashlog (if possible);
 - fill-in unused data.
 
-After that, a jump to [Kernel bootloader](BOOT-Kernel), passing along abovementioned `bootdata`:
+After that, a jump to [Kernel bootloader](BOOT-Kernel), passing along abovementioned `bootdata` prepended in front of `ramdisk`:
 
 ``` c
     // jump to the kernel
