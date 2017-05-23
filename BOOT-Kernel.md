@@ -61,14 +61,29 @@ Which is implemented in [kernel/arch/x86/64/start.S](https://github.com/fuchsia-
 
 # Bootstrap
 
-_TODO: Describe in more detail_
+The `_multiboot_start`
+in
+[kernel/arch/x86/64/start.S](https://github.com/fuchsia-mirror/magenta/blob/master/kernel/arch/x86/64/start.S#L198) first
+checks that the expected magic number `0x2BADB002` is in `%eax`
+register. If it is not, continues with what would be expected from a
+standard kernel bootstrap:
 
-[kernel/arch/x86/64/start.S](https://github.com/fuchsia-mirror/magenta/blob/master/kernel/arch/x86/64/start.S#L198)
+1. load Global Descriptor Table;
+2. setup initial kernel paging;
+3. load Interrupt Descriptor Table;
+4. setup stack guard;
+5. call the main module:
 
 ``` assembly
     /* call the main module */
     call lk_main
 ```
+
+**NOTE:** "standard kernel bootstrap" refers to JOS from
+the
+[MIT 6.828 Operating Systems](https://github.com/seporaitis/xv6-public/wiki). It
+is meant as a learning operating system and does pretty much the same
+thing, thus - "standard".
 
 # Entry Point to the OS
 
